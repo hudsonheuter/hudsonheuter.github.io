@@ -145,10 +145,10 @@ section{padding-top:72px}
 .bars .val{font-variant-numeric:tabular-nums;text-align:right}
 .bars .lbl.sel,.bars .val.sel{color:#12171D;font-weight:600}
 
-.render-wrap.fin,.render-wrap.lug{align-self:center}
-.render-wrap.lug{align-items:center}
-.render.lug{flex:none;min-height:0;padding:20px 48px}
-.render.lug img{max-height:320px}
+.render-wrap.fin{align-self:center}
+.render-wrap.lug{align-self:stretch}
+.render.lug{flex:1;min-height:0;padding:12px;position:relative}
+.render.lug img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-height:none;object-fit:contain}
 .render.fin{padding:0;min-height:0;flex:none;overflow:hidden}
 .render.fin img{width:100%;max-height:none}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 24px 24px}
@@ -211,6 +211,7 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
   .fea{grid-template-columns:minmax(0,1fr);padding:0 16px 20px}
   .lugrow,.pair{grid-template-columns:minmax(0,1fr);padding:0 16px 20px}
   .render{min-height:0;height:auto}
+  .render.lug{flex:none;height:340px}
   .render img{max-height:320px}
   .bleed figcaption{padding-inline:16px}
   .now{grid-template-columns:minmax(0,1fr)}
