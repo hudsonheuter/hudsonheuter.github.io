@@ -120,10 +120,42 @@ section{padding-top:72px}
 .fea img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}
 .fea figcaption{font-size:13px;color:var(--muted);padding-top:8px}
 
-/* launch lug photo, cropped in CSS */
-.lugs{margin:16px 0 0;max-width:54ch}
-.lugs .crop{aspect-ratio:16/10}
-.lugs figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+/* flight launch lugs */
+.render-wrap{display:flex;flex-direction:column}
+.render{margin:0;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:16px;flex:1;min-height:300px}
+.render img{display:block;max-height:460px;width:auto;height:auto}
+.render-wrap figcaption,.testlug figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.testlug{margin:14px 0 0;max-width:240px}
+.testlug .crop{aspect-ratio:4/3}
+.copy p.lead{margin-top:0;color:var(--muted)}
+.lugrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:0 24px 24px}
+.lugrow figure{margin:0;min-width:0}
+.lugrow figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.lugrow .cfd img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.chart{background:#fff;border:1px solid var(--line);padding:14px 16px;color:#12171D}
+.chart h4{font:600 14px/1.3 var(--f-body);margin:0}
+.chart h4 span{font-weight:400;color:#55606B}
+.chart h4+.bars{margin-top:8px}
+.chart .bars+h4{margin-top:16px}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:13px}
+.bars .lbl{color:#55606B;white-space:nowrap}
+.bars .track{height:14px;background:#EEF0F3}
+.bars .fill{height:100%;background:#BDC5CD}
+.bars .sel .fill,.bars .fill.sel{background:#1F42AE}
+.bars .val{font-variant-numeric:tabular-nums;text-align:right}
+.bars .lbl.sel,.bars .val.sel{color:#12171D;font-weight:600}
+
+.render-wrap.fin{align-self:center}
+.render.fin{padding:0;min-height:0;flex:none;overflow:hidden}
+.render.fin img{width:100%;max-height:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 24px 24px}
+.pair figure{margin:0;min-width:0}
+.pair .pcrop{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);background:#fff}
+.pair .pcrop img{display:block;width:100%;height:100%;object-fit:cover}
+.pair figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.titleblock dd.big.live{color:var(--warn)}
+.copy .tags{margin-top:16px}
+.now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 
 .titleblock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--line)}
 .titleblock div{padding:12px 16px;border-left:1px solid var(--line);min-width:0}
@@ -174,6 +206,9 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
   .sheet-main{grid-template-columns:minmax(0,1fr);gap:24px;padding:16px}
   .copy-wide{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px}
   .fea{grid-template-columns:minmax(0,1fr);padding:0 16px 20px}
+  .lugrow,.pair{grid-template-columns:minmax(0,1fr);padding:0 16px 20px}
+  .render{min-height:0;height:auto}
+  .render img{max-height:320px}
   .bleed figcaption{padding-inline:16px}
   .now{grid-template-columns:minmax(0,1fr)}
   .rows li{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -263,6 +298,37 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
       </dl>
     </article>
 
+    <article class="sheet" id="fins">
+      <div class="sheet-main">
+        <div class="copy">
+          <h3>Flight fins, Argo rocket</h3>
+          <p>Argo flies on clipped-delta fins machined from 6061 aluminum. The design had to keep a stability margin above 2, stay clear of flutter and keep drag low.</p>
+          <p>This was a two-person project. My partner led the design, and I worked with him on manufacturing. I assisted with the CAM in Fusion 360, set up and ran the CNC mill, and deburred the fins and punched them out of the stock.</p>
+          <p>The flight fins are finished.</p>
+        </div>
+        <figure class="media render-wrap fin">
+          <div class="render fin"><img src="fins-cad.jpg" width="1064" height="424" alt="SolidWorks model of the clipped-delta fin with a beveled leading edge" loading="lazy"></div>
+          <figcaption>Full-size clipped-delta fin, 15 x 5 in, tapering to 0.050 in.</figcaption>
+        </figure>
+      </div>
+      <div class="pair">
+        <figure>
+          <div class="pcrop"><img src="fins-toolpath.jpg" width="1100" height="515" alt="Fusion 360 toolpath setup for the fins, with the fin outlines nested on the aluminum stock" loading="lazy"></div>
+          <figcaption>Toolpath setup in Fusion 360.</figcaption>
+        </figure>
+        <figure>
+          <div class="pcrop"><img src="fins-mill.jpg" width="1100" height="1225" alt="CNC mill cutting a fin out of aluminum plate under coolant" loading="lazy" style="object-position:50% 55%"></div>
+          <figcaption>Machining a fin on the CNC mill.</figcaption>
+        </figure>
+      </div>
+      <dl class="titleblock">
+        <div><dt>Program</dt><dd>BURPG, Argo rocket</dd></div>
+        <div><dt>Dates</dt><dd>Oct 2026 to Dec 2026</dd></div>
+        <div><dt>Team</dt><dd>2 people</dd></div>
+        <div><dt>Work</dt><dd>CNC setup and machining, CAM, deburring</dd></div>
+      </dl>
+    </article>
+
     <article class="sheet" id="shuffler">
       <div class="sheet-main">
         <div class="copy">
@@ -290,18 +356,57 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
 
   <section id="now">
     <div class="sec-head"><h2>What I'm working on</h2><span class="rule"></span></div>
-    <div class="now">
-      <article class="job">
-        <h3>Argo rocket, BURPG</h3>
-        <p>I am machining parts for the BU Rocket Propulsion Group's Argo rocket on a CNC mill.</p>
-        <p>I finished machining the test launch lugs for the cold flow test of the entire rocket. The test was a success.</p>
-        <figure class="lugs">
-          <div class="crop"><img src="launch_lugs.jpg" width="360" height="360" alt="Three machined aluminum launch lugs sitting on a workbench" style="transform:translate(-8.7%,-47%) scale(1.15)"></div>
-          <figcaption>Machined test launch lugs.</figcaption>
+    <article class="sheet" id="launch-lugs">
+      <div class="sheet-main">
+        <div class="copy">
+          <h3>Flight launch lugs, Argo rocket</h3>
+          <p>I machined a set of test launch lugs on a CNC mill for the cold flow test of the full Argo rocket.</p>
+          <figure class="testlug">
+            <div class="crop"><img src="launch_lugs.jpg" width="360" height="360" alt="Three machined test launch lugs sitting on a workbench" loading="lazy" style="transform:translate(-4%,-30%) scale(1.08)"></div>
+            <figcaption>Test lugs for the cold flow test.</figcaption>
+          </figure>
+          <p>For flight, I redesigned the lugs with a three-person team. I designed three candidate profiles, ran flow simulations to compare them, and chose the material. The final design uses two lugs instead of three and a shorter profile, so the rocket keeps a slim shape on the way to apogee.</p>
+          <p>The most aerodynamic profile was too long to fit between the screws on the airframe and the intertank. The profile we chose fits that space and cuts peak pressure on the leading edge by 39% compared to the original lug. I chose aluminum because air hitting the lug near Mach 2.8 can reach about 600 K, well past the melting point of HDPE.</p>
+          <p>The design passed review and is approved for manufacturing. I am machining the flight lugs on a CNC mill now.</p>
+          <ul class="tags"><li class="live">In progress</li><li>CNC mill</li><li>CAM</li></ul>
+        </div>
+        <figure class="media render-wrap">
+          <div class="render"><img src="lugs-flight-cad.jpg" width="555" height="845" alt="SolidWorks model of the flight launch lug with a tapered leading edge and two counterbored mounting holes"></div>
+          <figcaption>Flight lug, final design.</figcaption>
         </figure>
-        <p>Now I am on a three-person team redesigning the launch lugs to make them aerodynamic. We are running trade studies on attachment method, material and profile.</p>
-        <ul class="tags"><li class="live">In progress</li><li>CNC mill</li><li>CAM</li><li>Launch lug redesign</li></ul>
-      </article>
+      </div>
+      <div class="lugrow">
+        <figure class="cfd">
+          <img src="lugs-flight-cfd.jpg" width="1081" height="333" alt="Flow simulation pressure contours along the flight lug, peak 421,812 Pa at the leading edge and minimum 33,255 Pa at the trailing edge" loading="lazy">
+          <figcaption>Flow simulation, pressure along the final lug. Peak 422 kPa at the leading edge.</figcaption>
+        </figure>
+        <figure>
+          <div class="chart" role="img" aria-label="Pressure by design option. Peak leading-edge pressure: original 696 kPa, longest profile 297 kPa, final 422 kPa. Minimum trailing-edge pressure: original 15.9 kPa, longest profile 33.3 kPa, final 33.3 kPa.">
+            <h4>Peak leading-edge pressure <span>(kPa, lower is better)</span></h4>
+            <div class="bars">
+              <span class="lbl">Original</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="val">696</span>
+              <span class="lbl">Too long to fit</span><span class="track"><span class="fill" style="display:block;width:42.6%"></span></span><span class="val">297</span>
+              <span class="lbl sel">Final</span><span class="track"><span class="fill sel" style="display:block;width:60.6%"></span></span><span class="val sel">422</span>
+            </div>
+            <h4>Minimum trailing-edge pressure <span>(kPa, higher is better)</span></h4>
+            <div class="bars">
+              <span class="lbl">Original</span><span class="track"><span class="fill" style="display:block;width:47.7%"></span></span><span class="val">15.9</span>
+              <span class="lbl">Too long to fit</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="val">33.3</span>
+              <span class="lbl sel">Final</span><span class="track"><span class="fill sel" style="display:block;width:99.8%"></span></span><span class="val sel">33.3</span>
+            </div>
+          </div>
+          <figcaption>Flow simulation results for the three profiles.</figcaption>
+        </figure>
+      </div>
+      <dl class="titleblock">
+        <div><dt>Program</dt><dd>BURPG, Argo rocket</dd></div>
+        <div><dt>Team</dt><dd>3 people</dd></div>
+        <div><dt>Work</dt><dd>CAD, flow simulation, material selection, CNC machining</dd></div>
+        <div><dt>Status</dt><dd class="big live">Approved, machining in progress</dd></div>
+      </dl>
+    </article>
+
+    <div class="now">
       <article class="job">
         <h3>Deskinator</h3>
         <p>A team of four is building an autonomous, battery-powered robot that cleans a 4x4 ft desk. It has to find the table edge and vacuum debris with nobody driving it.</p>
@@ -323,7 +428,7 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
     <div class="sec-head"><h2>Skills</h2><span class="rule"></span></div>
     <dl class="skills">
       <div><dt>Design</dt><dd>SolidWorks, 3D CAD modeling, engineering drawings, DFM</dd></div>
-      <div><dt>Analysis</dt><dd>FEA, design reviews</dd></div>
+      <div><dt>Analysis</dt><dd>FEA, flow simulation (SolidWorks), design reviews</dd></div>
       <div><dt>Fabrication</dt><dd>CNC machining, CAM, drill press, 3D printing, prototyping</dd></div>
       <div><dt>Software</dt><dd>Python, debugging</dd></div>
     </dl>
