@@ -157,6 +157,9 @@ section{padding-top:72px}
 .pair .pcrop img{display:block;width:100%;height:100%;object-fit:cover}
 .pair figcaption{font-size:13px;color:var(--muted);padding-top:8px}
 .titleblock dd.big.live{color:var(--warn)}
+.dvid{align-self:center}
+.dvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b0d10;border:1px solid var(--line)}
+.dvid figcaption{font-size:13px;color:var(--muted);padding-top:8px}
 .copy .tags{margin-top:16px}
 .now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 
@@ -332,6 +335,39 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
       </dl>
     </article>
 
+    <article class="sheet" id="deskinator">
+      <div class="sheet-main">
+        <div class="copy">
+          <h3>Deskinator</h3>
+          <p>A team of four built an autonomous, battery-powered robot that vacuums debris off a 4x4 ft desk. A hand gesture starts it, two ultrasonic sensors stop it at the table edge, and a buzzer sounds when it finishes.</p>
+          <p>I designed the vacuum by adapting an open-source 3D-printed impeller in SolidWorks to fit our motor and building the housing and collection bin around it. I also worked on the assembly, circuitry and testing as the robot went through several design stages and a prototype presentation, where we tested components like the edge sensors and drive motors before committing to them.</p>
+          <p>In final testing it detected the edge in every trial and picked up about 80% of the rice on average.</p>
+        </div>
+        <figure class="media dvid">
+          <video controls muted loop playsinline preload="metadata" poster="deskinator-poster.jpg" width="1280" height="720" id="deskinator-video">
+            <source src="deskinator-test.mp4" type="video/mp4">
+          </video>
+          <figcaption>Hand-gesture start and a cleaning run, final testing.</figcaption>
+        </figure>
+      </div>
+      <div class="pair">
+        <figure>
+          <div class="pcrop"><img src="deskinator-angle.jpg" width="1200" height="1600" alt="Deskinator robot at the corner of a workbench, with the red vacuum and two taped edge sensors at the front" loading="lazy" style="object-position:50% 58%"></div>
+          <figcaption>Vacuum and edge sensors at the front.</figcaption>
+        </figure>
+        <figure>
+          <div class="pcrop"><img src="deskinator-side.jpg" width="1200" height="1600" alt="Side view of the Deskinator showing the white printed chassis, four wheels and the vacuum bin" loading="lazy" style="object-position:50% 52%"></div>
+          <figcaption>Side view.</figcaption>
+        </figure>
+      </div>
+      <dl class="titleblock">
+        <div><dt>Program</dt><dd>EK 210, Intro to Engineering Design</dd></div>
+        <div><dt>Dates</dt><dd>Sep 2026 to Dec 2026</dd></div>
+        <div><dt>Team</dt><dd>4 people</dd></div>
+        <div><dt>Result</dt><dd class="big">100% edge detection, ~80% pickup</dd></div>
+      </dl>
+    </article>
+
     <article class="sheet" id="shuffler">
       <div class="sheet-main">
         <div class="copy">
@@ -407,13 +443,6 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
       </dl>
     </article>
 
-    <div class="now">
-      <article class="job">
-        <h3>Deskinator</h3>
-        <p>A team of four is building an autonomous, battery-powered robot that cleans a 4x4 ft desk. It has to find the table edge and vacuum debris with nobody driving it.</p>
-        <ul class="tags"><li class="live">In progress</li><li>Autonomous robot</li><li>Edge detection</li></ul>
-      </article>
-    </div>
   </section>
 
   <section id="involvement">
@@ -464,8 +493,9 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
     });
   });
 
-  var v=document.getElementById('nozzle-video');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['nozzle-video','deskinator-video'].forEach(function(id){
+  var v=document.getElementById(id);
   if(v&&!reduce){
     v.muted=true;
     if('IntersectionObserver' in window){
@@ -477,6 +507,7 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
       },{threshold:.5}).observe(v);
     }
   }
+  });
 
   var btn=document.getElementById('copy'),addr=document.getElementById('addr');
   btn.addEventListener('click',function(){
