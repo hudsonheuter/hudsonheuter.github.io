@@ -145,7 +145,10 @@ section{padding-top:72px}
 .bars .val{font-variant-numeric:tabular-nums;text-align:right}
 .bars .lbl.sel,.bars .val.sel{color:#12171D;font-weight:600}
 
-.render-wrap.fin{align-self:center}
+.render-wrap.fin,.render-wrap.lug{align-self:center}
+.render-wrap.lug{align-items:center}
+.render.lug{flex:none;min-height:0;padding:20px 48px}
+.render.lug img{max-height:320px}
 .render.fin{padding:0;min-height:0;flex:none;overflow:hidden}
 .render.fin img{width:100%;max-height:none}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 24px 24px}
@@ -304,7 +307,6 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
           <h3>Flight fins, Argo rocket</h3>
           <p>Argo flies on clipped-delta fins machined from 6061 aluminum. The design had to keep a stability margin above 2, stay clear of flutter and keep drag low.</p>
           <p>This was a two-person project. My partner led the design, and I worked with him on manufacturing. I assisted with the CAM in Fusion 360, set up and ran the CNC mill, and deburred the fins and punched them out of the stock.</p>
-          <p>The flight fins are finished.</p>
         </div>
         <figure class="media render-wrap fin">
           <div class="render fin"><img src="fins-cad.jpg" width="1064" height="424" alt="SolidWorks model of the clipped-delta fin with a beveled leading edge" loading="lazy"></div>
@@ -365,13 +367,12 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
             <div class="crop"><img src="launch_lugs.jpg" width="360" height="360" alt="Three machined test launch lugs sitting on a workbench" loading="lazy" style="transform:translate(-4%,-30%) scale(1.08)"></div>
             <figcaption>Test lugs for the cold flow test.</figcaption>
           </figure>
-          <p>For flight, I redesigned the lugs with a three-person team. I designed three candidate profiles, ran flow simulations to compare them, and chose the material. The final design uses two lugs instead of three and a shorter profile, so the rocket keeps a slim shape on the way to apogee.</p>
-          <p>The most aerodynamic profile was too long to fit between the screws on the airframe and the intertank. The profile we chose fits that space and cuts peak pressure on the leading edge by 39% compared to the original lug. I chose aluminum because air hitting the lug near Mach 2.8 can reach about 600 K, well past the melting point of HDPE.</p>
-          <p>The design passed review and is approved for manufacturing. I am machining the flight lugs on a CNC mill now.</p>
+          <p>For flight, I redesigned the lugs with a three-person team. I designed three candidate profiles and ran flow simulations to compare them. The final design cuts peak pressure on the leading edge by 39% compared to the original lug and still fits the space at each mounting point on the rocket.</p>
+          <p>The design is approved for manufacturing, and I am machining the flight lugs now.</p>
           <ul class="tags"><li class="live">In progress</li><li>CNC mill</li><li>CAM</li></ul>
         </div>
-        <figure class="media render-wrap">
-          <div class="render"><img src="lugs-flight-cad.jpg" width="555" height="845" alt="SolidWorks model of the flight launch lug with a tapered leading edge and two counterbored mounting holes"></div>
+        <figure class="media render-wrap lug">
+          <div class="render lug"><img src="lugs-flight-cad.jpg" width="555" height="845" alt="SolidWorks model of the flight launch lug with a tapered leading edge and two counterbored mounting holes"></div>
           <figcaption>Flight lug, final design.</figcaption>
         </figure>
       </div>
@@ -395,13 +396,12 @@ footer{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-
               <span class="lbl sel">Final</span><span class="track"><span class="fill sel" style="display:block;width:99.8%"></span></span><span class="val sel">33.3</span>
             </div>
           </div>
-          <figcaption>Flow simulation results for the three profiles.</figcaption>
         </figure>
       </div>
       <dl class="titleblock">
         <div><dt>Program</dt><dd>BURPG, Argo rocket</dd></div>
         <div><dt>Team</dt><dd>3 people</dd></div>
-        <div><dt>Work</dt><dd>CAD, flow simulation, material selection, CNC machining</dd></div>
+        <div><dt>Work</dt><dd>CAD, flow simulation, CNC machining</dd></div>
         <div><dt>Status</dt><dd class="big live">Approved, machining in progress</dd></div>
       </dl>
     </article>
